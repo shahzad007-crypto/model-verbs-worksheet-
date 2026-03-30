@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE-3 Modal Verbs Mastery | UTAS-Ibra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; padding-bottom: 80px; }
+        .card { background: white; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #cbd5e1; }
+        
+        /* Official Header Table Style */
+        .header-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        .header-table td { border: 1px solid #000; padding: 6px 12px; font-weight: bold; font-size: 0.9rem; }
+
+        /* Red Bold 40PX Score Circle */
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border: 8px solid #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: #dc2626;
+            font-weight: 800;
+            font-size: 40px;
+            text-align: center;
+            flex-direction: column;
+            background: white;
+        }
+
+        .correct-choice { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46; font-weight: bold; }
+        .wrong-choice { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; font-weight: bold; }
+        .indicator { font-weight: bold; margin-left: 10px; font-size: 1.5rem; }
+        
+        .locked-option { opacity: 0.6; cursor: not-allowed; }
+        #message-box { display: none; }
+
+        /* Sticky Footer */
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #f1f5f9;
+            border-top: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #475569;
+            text-transform: uppercase;
+            z-index: 50;
+        }
+
+        @media print { 
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; padding-bottom: 0; }
+            .card { box-shadow: none; border: 1px solid #000; margin-bottom: 10px; page-break-inside: avoid; }
+            .sticky-footer { position: relative; border-top: 1px solid #000; margin-top: 20px; }
+            input[type="text"] { border-bottom: 1px solid #000 !important; }
+            label { border: 1px solid #ccc !important; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto space-y-8">
+        
+        <!-- Official Header from Image -->
+        <div class="bg-white p-6 card">
+            <h1 class="text-center text-xl font-bold uppercase mb-1">PREPARATORY STUDIES CENTER</h1>
+            <h2 class="text-center text-lg font-bold mb-4">General Foundation Program – GE 3</h2>
+            
+            <table class="header-table">
+                <tr>
+                    <td style="width: 25%;">Learning Objectives:</td>
+                    <td style="width: 25%;">GE 3: GLO8</td>
+                    <td class="text-right no-print">
+                        <button onclick="window.print()" class="bg-slate-800 text-white px-4 py-1 rounded text-xs font-bold hover:bg-slate-700 transition">
+                            PRINT / SAVE AS PDF
+                        </button>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mt-4 font-bold">
+                <div class="md:col-span-6 flex items-center gap-2">
+                    <span>Name:</span>
+                    <input type="text" class="border-b border-black flex-grow outline-none bg-transparent h-6">
+                </div>
+                <div class="md:col-span-4 flex items-center gap-2">
+                    <span>ID:</span>
+                    <input type="text" class="border-b border-black flex-grow outline-none bg-transparent h-6">
+                </div>
+                <div class="md:col-span-2 flex items-center gap-2">
+                    <span>Group:</span>
+                    <input type="text" class="border-b border-black flex-grow outline-none bg-transparent h-6">
+                </div>
+            </div>
+        </div>
+
+        <!-- TOP SCORE AREA -->
+        <div id="top-result-area" class="hidden text-center bg-white p-8 rounded shadow-lg border-4 border-red-200">
+            <div class="score-circle">
+                <span class="text-xs uppercase text-slate-500 font-bold">Marks</span>
+                <span id="top-score-text">0 / 60</span>
+            </div>
+            <p class="text-slate-600 font-bold text-lg italic">Assessment Completed Successfully.</p>
+            <p class="text-slate-500 text-sm mt-2 italic">Incorrect answers marked with ❌. Please consult your instructor for feedback.</p>
+            <button onclick="window.print()" class="mt-4 no-print bg-red-600 text-white px-6 py-2 rounded-full font-bold hover:bg-red-700 transition">
+                SAVE COMPLETED PDF
+            </button>
+        </div>
+
+        <!-- Warning Message Area -->
+        <div id="message-box" class="bg-amber-50 border-l-8 border-amber-500 text-amber-800 p-5 rounded card no-print">
+            <p class="font-black text-lg text-center uppercase tracking-tighter">Incomplete Submission!</p>
+            <p class="text-center">Please provide an answer for all 60 questions before submitting your work.</p>
+        </div>
+
+        <!-- Section 1: Possibility -->
+        <section class="card p-8">
+            <h3 class="text-lg font-black text-blue-900 mb-6 border-b-2 border-blue-100 pb-1 uppercase">Part 1: Might & May (Possibility)</h3>
+            <div class="space-y-6">
+                <div class="q-block" data-q="1"><p class="font-bold mb-2">1. The sky is very dark; it ________ rain in Ibra this afternoon.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q1" value="a" data-correct="true" onclick="lockGroup('q1')"> might</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q1" value="b" onclick="lockGroup('q1')"> must</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="2"><p class="font-bold mb-2">2. I ________ go to the Sharqiya Sands this weekend, but I am not sure.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q2" value="a" data-correct="true" onclick="lockGroup('q2')"> may</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q2" value="b" onclick="lockGroup('q2')"> have to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="3"><p class="font-bold mb-2">3. Ahmed ________ be in the library; try looking for him there.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q3" value="a" data-correct="true" onclick="lockGroup('q3')"> might</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q3" value="b" onclick="lockGroup('q3')"> would</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="4"><p class="font-bold mb-2">4. Take an umbrella; the weather ________ change quickly in winter.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q4" value="a" data-correct="true" onclick="lockGroup('q4')"> may</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q4" value="b" onclick="lockGroup('q4')"> need to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="5"><p class="font-bold mb-2">5. If you don't study, the exam ________ be very difficult for you.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q5" value="a" data-correct="true" onclick="lockGroup('q5')"> might</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q5" value="b" onclick="lockGroup('q5')"> ought to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="6"><p class="font-bold mb-2">6. I ________ finish my project tonight if I have enough energy.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q6" value="a" data-correct="true" onclick="lockGroup('q6')"> may</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q6" value="b" onclick="lockGroup('q6')"> would</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="7"><p class="font-bold mb-2">7. Be careful, that old wall ________ fall down.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q7" value="a" data-correct="true" onclick="lockGroup('q7')"> might</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q7" value="b" onclick="lockGroup('q7')"> have to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="8"><p class="font-bold mb-2">8. We ________ have a quiz on Monday, so please be prepared.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q8" value="a" data-correct="true" onclick="lockGroup('q8')"> may</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q8" value="b" onclick="lockGroup('q8')"> ought to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="9"><p class="font-bold mb-2">9. Salim ________ not come to class because he is feeling ill.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q9" value="a" data-correct="true" onclick="lockGroup('q9')"> might</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q9" value="b" onclick="lockGroup('q9')"> must</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="10"><p class="font-bold mb-2">10. That story ________ be true, but I highly doubt it.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q10" value="a" data-correct="true" onclick="lockGroup('q10')"> may</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q10" value="b" onclick="lockGroup('q10')"> need to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="11"><p class="font-bold mb-2">11. We ________ see some camels on the road to Sur.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q11" value="a" data-correct="true" onclick="lockGroup('q11')"> might</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q11" value="b" onclick="lockGroup('q11')"> must</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="12"><p class="font-bold mb-2">12. Fatima ________ join the English club next semester.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q12" value="a" data-correct="true" onclick="lockGroup('q12')"> may</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q12" value="b" onclick="lockGroup('q12')"> should</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="13"><p class="font-bold mb-2">13. It ________ be cold in Jebel Akhdar tonight.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q13" value="a" data-correct="true" onclick="lockGroup('q13')"> might</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q13" value="b" onclick="lockGroup('q13')"> had to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="14"><p class="font-bold mb-2">14. The price of gold ________ go up next month.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q14" value="a" data-correct="true" onclick="lockGroup('q14')"> may</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q14" value="b" onclick="lockGroup('q14')"> will have to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="15"><p class="font-bold mb-2">15. I ________ have forgotten my keys at home.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q15" value="a" data-correct="true" onclick="lockGroup('q15')"> might</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q15" value="b" onclick="lockGroup('q15')"> can</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="16"><p class="font-bold mb-2">16. If we leave now, we ________ avoid the traffic.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q16" value="a" data-correct="true" onclick="lockGroup('q16')"> may</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q16" value="b" onclick="lockGroup('q16')"> must</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="17"><p class="font-bold mb-2">17. Ahmed ________ win the prize if he practices hard.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q17" value="a" data-correct="true" onclick="lockGroup('q17')"> might</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q17" value="b" onclick="lockGroup('q17')"> has to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="18"><p class="font-bold mb-2">18. There ________ be a problem with the Wi-Fi today.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q18" value="a" data-correct="true" onclick="lockGroup('q18')"> may</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q18" value="b" onclick="lockGroup('q18')"> shall</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="19"><p class="font-bold mb-2">19. He ________ not be happy with the news.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q19" value="a" data-correct="true" onclick="lockGroup('q19')"> might</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q19" value="b" onclick="lockGroup('q19')"> would</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="20"><p class="font-bold mb-2">20. The project ________ be finished by Thursday.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q20" value="a" data-correct="true" onclick="lockGroup('q20')"> may</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q20" value="b" onclick="lockGroup('q20')"> must</label><span class="indicator"></span></div></div>
+            </div>
+        </section>
+
+        <!-- Section 2: Hypotheticals -->
+        <section class="card p-8">
+            <h3 class="text-lg font-black text-purple-900 mb-6 border-b-2 border-purple-100 pb-1 uppercase">Part 2: Would (Dreams & Politeness)</h3>
+            <div class="space-y-6">
+                <div class="q-block" data-q="21"><p class="font-bold mb-2">21. ________ you mind opening the door for me?</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q21" value="a" data-correct="true" onclick="lockGroup('q21')"> Would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q21" value="b" onclick="lockGroup('q21')"> Must</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="22"><p class="font-bold mb-2">22. If I were rich, I ________ travel around the world.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q22" value="a" data-correct="true" onclick="lockGroup('q22')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q22" value="b" onclick="lockGroup('q22')"> had to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="23"><p class="font-bold mb-2">23. ________ you like a cup of Omani coffee?</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q23" value="a" data-correct="true" onclick="lockGroup('q23')"> Would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q23" value="b" onclick="lockGroup('q23')"> Do</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="24"><p class="font-bold mb-2">24. I ________ rather study in the morning than late at night.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q24" value="a" data-correct="true" onclick="lockGroup('q24')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q24" value="b" onclick="lockGroup('q24')"> should</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="25"><p class="font-bold mb-2">25. She ________ be very happy if she won the competition.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q25" value="a" data-correct="true" onclick="lockGroup('q25')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q25" value="b" onclick="lockGroup('q25')"> might not</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="26"><p class="font-bold mb-2">26. ________ you please lower the volume of the radio?</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q26" value="a" data-correct="true" onclick="lockGroup('q26')"> Would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q26" value="b" onclick="lockGroup('q26')"> May</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="27"><p class="font-bold mb-2">27. I ________ go with you, but I have a lot of work.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q27" value="a" data-correct="true" onclick="lockGroup('q27')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q27" value="b" onclick="lockGroup('q27')"> must</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="28"><p class="font-bold mb-2">28. What ________ you do if you found a lost wallet?</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q28" value="a" data-correct="true" onclick="lockGroup('q28')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q28" value="b" onclick="lockGroup('q28')"> shall</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="29"><p class="font-bold mb-2">29. ________ it be possible for you to lend me your pen?</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q29" value="a" data-correct="true" onclick="lockGroup('q29')"> Would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q29" value="b" onclick="lockGroup('q29')"> Should</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="30"><p class="font-bold mb-2">30. They ________ love to visit Salalah during the Khareef season.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q30" value="a" data-correct="true" onclick="lockGroup('q30')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q30" value="b" onclick="lockGroup('q30')"> could</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="31"><p class="font-bold mb-2">31. Who ________ help us if we got lost in the desert?</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q31" value="a" data-correct="true" onclick="lockGroup('q31')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q31" value="b" onclick="lockGroup('q31')"> had to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="32"><p class="font-bold mb-2">32. I ________ never do that if I were in your position.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q32" value="a" data-correct="true" onclick="lockGroup('q32')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q32" value="b" onclick="lockGroup('q32')"> must</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="33"><p class="font-bold mb-2">33. ________ you be kind enough to tell me the time?</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q33" value="a" data-correct="true" onclick="lockGroup('q33')"> Would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q33" value="b" onclick="lockGroup('q33')"> Can</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="34"><p class="font-bold mb-2">34. If she asked me, I ________ help her with the project.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q34" value="a" data-correct="true" onclick="lockGroup('q34')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q34" value="b" onclick="lockGroup('q34')"> am going to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="35"><p class="font-bold mb-2">35. ________ you mind if I sat here?</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q35" value="a" data-correct="true" onclick="lockGroup('q35')"> Would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q35" value="b" onclick="lockGroup('q35')"> Will</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="36"><p class="font-bold mb-2">36. I ________ give you a ride if I had my car today.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q36" value="a" data-correct="true" onclick="lockGroup('q36')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q36" value="b" onclick="lockGroup('q36')"> need to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="37"><p class="font-bold mb-2">37. ________ you like to see our traditional costumes?</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q37" value="a" data-correct="true" onclick="lockGroup('q37')"> Would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q37" value="b" onclick="lockGroup('q37')"> Might</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="38"><p class="font-bold mb-2">38. It ________ be nice to have a long holiday next month.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q38" value="a" data-correct="true" onclick="lockGroup('q38')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q38" value="b" onclick="lockGroup('q38')"> must</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="39"><p class="font-bold mb-2">39. ________ you help me if I needed it?</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q39" value="a" data-correct="true" onclick="lockGroup('q39')"> Would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q39" value="b" onclick="lockGroup('q39')"> Did</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="40"><p class="font-bold mb-2">40. I ________ like to thank you for your hospitality.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q40" value="a" data-correct="true" onclick="lockGroup('q40')"> would</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q40" value="b" onclick="lockGroup('q40')"> will</label><span class="indicator"></span></div></div>
+            </div>
+        </section>
+
+        <!-- Section 3: Rules & Obligation -->
+        <section class="card p-8">
+            <h3 class="text-lg font-black text-red-900 mb-6 border-b-2 border-red-100 pb-1 uppercase">Part 3: Must & Have to (Rules)</h3>
+            <div class="space-y-6">
+                <div class="q-block" data-q="41"><p class="font-bold mb-2">41. You ________ show your ID card to enter the exam room.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q41" value="a" data-correct="true" onclick="lockGroup('q41')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q41" value="b" onclick="lockGroup('q41')"> might</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="42"><p class="font-bold mb-2">42. In Oman, you ________ drive on the right side of the road.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q42" value="a" data-correct="true" onclick="lockGroup('q42')"> have to</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q42" value="b" onclick="lockGroup('q42')"> would</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="43"><p class="font-bold mb-2">43. Students ________ attend at least 80% of their classes.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q43" value="a" data-correct="true" onclick="lockGroup('q43')"> have to</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q43" value="b" onclick="lockGroup('q43')"> may</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="44"><p class="font-bold mb-2">44. You ________ not use your phone during the lecture.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q44" value="a" data-correct="true" onclick="lockGroup('q44')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q44" value="b" onclick="lockGroup('q44')"> need to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="45"><p class="font-bold mb-2">45. To travel abroad, you ________ get a visa for some countries.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q45" value="a" data-correct="true" onclick="lockGroup('q45')"> have to</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q45" value="b" onclick="lockGroup('q45')"> might</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="46"><p class="font-bold mb-2">46. You ________ wear a seatbelt while driving in Muscat.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q46" value="a" data-correct="true" onclick="lockGroup('q46')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q46" value="b" onclick="lockGroup('q46')"> would</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="47"><p class="font-bold mb-2">47. I ________ finish this assignment by 4 PM today.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q47" value="a" data-correct="true" onclick="lockGroup('q47')"> have to</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q47" value="b" onclick="lockGroup('q47')"> can</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="48"><p class="font-bold mb-2">48. Everyone ________ follow the rules of the university.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q48" value="a" data-correct="true" onclick="lockGroup('q48')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q48" value="b" onclick="lockGroup('q48')"> may</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="49"><p class="font-bold mb-2">49. You ________ not park your car in front of the gate.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q49" value="a" data-correct="true" onclick="lockGroup('q49')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q49" value="b" onclick="lockGroup('q49')"> ought to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="50"><p class="font-bold mb-2">50. We ________ submit the project before the weekend.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q50" value="a" data-correct="true" onclick="lockGroup('q50')"> have to</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q50" value="b" onclick="lockGroup('q50')"> would</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="51"><p class="font-bold mb-2">51. You ________ be careful when you cross the street.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q51" value="a" data-correct="true" onclick="lockGroup('q51')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q51" value="b" onclick="lockGroup('q51')"> might</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="52"><p class="font-bold mb-2">52. In many countries, you ________ pay taxes.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q52" value="a" data-correct="true" onclick="lockGroup('q52')"> have to</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q52" value="b" onclick="lockGroup('q52')"> would</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="53"><p class="font-bold mb-2">53. A pilot ________ have perfect eyesight.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q53" value="a" data-correct="true" onclick="lockGroup('q53')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q53" value="b" onclick="lockGroup('q53')"> may</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="54"><p class="font-bold mb-2">54. We ________ arrive at the airport two hours early.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q54" value="a" data-correct="true" onclick="lockGroup('q54')"> have to</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q54" value="b" onclick="lockGroup('q54')"> might</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="55"><p class="font-bold mb-2">55. You ________ not talk loudly in the library.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q55" value="a" data-correct="true" onclick="lockGroup('q55')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q55" value="b" onclick="lockGroup('q55')"> need to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="56"><p class="font-bold mb-2">56. I ________ buy some groceries on my way home.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q56" value="a" data-correct="true" onclick="lockGroup('q56')"> have to</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q56" value="b" onclick="lockGroup('q56')"> would</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="57"><p class="font-bold mb-2">57. You ________ keep your room clean.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q57" value="a" data-correct="true" onclick="lockGroup('q57')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q57" value="b" onclick="lockGroup('q57')"> might</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="58"><p class="font-bold mb-2">58. If you want to get fit, you ________ exercise regularly.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q58" value="a" data-correct="true" onclick="lockGroup('q58')"> have to</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q58" value="b" onclick="lockGroup('q58')"> may</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="59"><p class="font-bold mb-2">59. You ________ not smoke in public buildings.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q59" value="a" data-correct="true" onclick="lockGroup('q59')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q59" value="b" onclick="lockGroup('q59')"> need to</label><span class="indicator"></span></div></div>
+                <div class="q-block" data-q="60"><p class="font-bold mb-2">60. We ________ respect the Omani culture and traditions.</p>
+                    <div class="flex gap-4"><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q60" value="a" data-correct="true" onclick="lockGroup('q60')"> must</label><label class="px-3 py-1 border rounded cursor-pointer"><input type="radio" name="q60" value="b" onclick="lockGroup('q60')"> would</label><span class="indicator"></span></div></div>
+            </div>
+        </section>
+
+        <!-- Submit Button -->
+        <div class="text-center pb-12 no-print">
+            <button id="submit-btn" onclick="checkAllAnswers()" class="bg-red-600 hover:bg-red-700 text-white font-extrabold py-5 px-16 rounded shadow-xl transition transform active:scale-95 text-xl uppercase tracking-widest">
+                SUBMIT FOR GRADING
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Sticky Footer -->
+    <div class="sticky-footer">
+        Created by: Muhammad Shahzad_utas_Ibra_ Ge-3_ sem-2_2025-2026
+    </div>
+
+    <script>
+        function lockGroup(name) {
+            const options = document.getElementsByName(name);
+            options.forEach(opt => {
+                if (!opt.checked) {
+                    opt.disabled = true;
+                    opt.parentElement.classList.add('locked-option');
+                } else {
+                    opt.parentElement.classList.add('ring-4', 'ring-red-200', 'bg-red-50');
+                }
+            });
+        }
+
+        function checkAllAnswers() {
+            const totalQ = 60;
+            let answeredCount = 0;
+            let finalScore = 0;
+            const messageBox = document.getElementById('message-box');
+            
+            // Check completion
+            for(let i=1; i<=totalQ; i++) {
+                const radios = document.getElementsByName('q'+i);
+                let isAnswered = false;
+                radios.forEach(r => { if(r.checked) isAnswered = true; });
+                if(isAnswered) answeredCount++;
+            }
+
+            if(answeredCount < totalQ) {
+                messageBox.style.display = 'block';
+                window.scrollTo({ top: messageBox.offsetTop - 50, behavior: 'smooth' });
+                return;
+            }
+
+            // Grading logic
+            messageBox.style.display = 'none';
+            for(let i=1; i<=totalQ; i++) {
+                const radios = document.getElementsByName('q'+i);
+                const indicator = radios[0].closest('.q-block').querySelector('.indicator');
+                let groupCorrect = false;
+                
+                radios.forEach(r => {
+                    if(r.checked) {
+                        if(r.hasAttribute('data-correct')) {
+                            r.parentElement.classList.add('correct-choice');
+                            groupCorrect = true;
+                        } else {
+                            r.parentElement.classList.add('wrong-choice');
+                            indicator.innerHTML = '❌';
+                        }
+                    }
+                });
+                if(groupCorrect) finalScore++;
+            }
+
+            document.getElementById('top-score-text').innerText = finalScore + " / " + totalQ;
+            document.getElementById('top-result-area').classList.remove('hidden');
+            document.getElementById('submit-btn').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
